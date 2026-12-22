@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>৪০৪ — পেজটি পাওয়া যায়নি | Limonhub</title>
+<meta name="description" content="দুঃখিত, আপনি যে পেজটি খুঁজছেন সেটি Limonhub-এ পাওয়া যায়নি।">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#b91c1c;--ink:#14161a;--mut:#5b6470;--line:#e5e7eb;--soft:#f7f7f5}
+body{font-family:"Hind Siliguri",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff7ed 0%,#fff 55%,#f7f7f5 100%);min-height:100svh;display:flex;flex-direction:column}
+.topbar{background:#101216;color:#e8eaee;font-size:13px;padding:7px 16px;text-align:center}
+.brand{text-align:center;padding:18px 16px 4px}
+.brand a{text-decoration:none;color:var(--ink);font-family:"Noto Serif Bengali",serif;font-weight:900;font-size:30px;letter-spacing:.2px}
+.brand a span{color:var(--red)}
+main{flex:1;width:100%;max-width:720px;margin:auto;padding:10px 16px 34px;text-align:center}
+.scene{position:relative;height:300px;max-width:560px;margin:6px auto 4px;overflow:hidden}
+.sun{position:absolute;top:18px;right:12%;width:56px;height:56px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 12px rgba(251,191,36,.18),0 0 42px rgba(251,191,36,.55);animation:pulse 3.2s ease-in-out infinite}
+.cloud{position:absolute;background:#fff;border:2px solid #eef0f2;border-radius:999px;opacity:.95;animation:drift 9s ease-in-out infinite alternate}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud.c1{top:34px;left:4%;width:92px;height:28px}
+.cloud.c1::before{width:42px;height:42px;left:14px;top:-22px}
+.cloud.c1::after{width:30px;height:30px;right:12px;top:-14px}
+.cloud.c2{top:82px;right:2%;width:72px;height:22px;animation-duration:11s;animation-delay:-4s}
+.cloud.c2::before{width:32px;height:32px;left:10px;top:-16px}
+.cloud.c2::after{width:24px;height:24px;right:10px;top:-11px}
+.numbers{display:flex;justify-content:center;gap:6px;padding-top:44px;font-family:"Noto Serif Bengali",serif;font-weight:900;font-size:clamp(84px,24vw,138px);line-height:1;color:var(--ink)}
+.numbers b{display:inline-block;animation:bounce 1.8s ease-in-out infinite}
+.numbers b:nth-child(2){color:var(--red);animation-delay:.18s}
+.numbers b:nth-child(3){animation-delay:.36s}
+.hills{position:absolute;left:-8%;right:-8%;bottom:-6px;height:118px}
+.hills svg{width:100%;height:100%;display:block}
+.walker{position:absolute;bottom:42px;left:50%;width:92px;margin-left:-46px;animation:walk 4.6s ease-in-out infinite alternate}
+.walker svg{width:100%;height:auto;display:block;overflow:visible}
+.leg-l{transform-origin:46px 78px;animation:swing .55s ease-in-out infinite alternate}
+.leg-r{transform-origin:54px 78px;animation:swing .55s ease-in-out infinite alternate-reverse}
+.arm{transform-origin:58px 52px;animation:swing .55s ease-in-out infinite alternate-reverse}
+.bob{animation:bob .55s ease-in-out infinite alternate}
+.sign{position:absolute;bottom:52px;right:9%;width:64px;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}
+.path{position:absolute;left:8%;right:8%;bottom:34px;border-top:3px dashed #cbd5e1;border-radius:50%;height:26px}
+h1{font-family:"Noto Serif Bengali",serif;font-size:clamp(26px,7vw,38px);line-height:1.25;margin-top:8px}
+p.lead{color:var(--mut);font-size:17px;line-height:1.7;margin:10px auto 22px;max-width:480px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:13px 30px;border-radius:999px;box-shadow:0 10px 24px rgba(185,28,28,.28);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover,.btn:focus{transform:translateY(-2px);box-shadow:0 14px 28px rgba(185,28,28,.32)}
+.btn:active{transform:translateY(0)}
+.links{margin-top:20px;font-size:15px;color:var(--mut)}
+.links a{color:var(--red);font-weight:600;text-decoration:none;margin:0 8px}
+footer{border-top:1px solid var(--line);padding:16px;text-align:center;color:var(--mut);font-size:14px;background:#fff}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
+@keyframes drift{from{transform:translateX(-8px)}to{transform:translateX(22px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes walk{from{transform:translateX(-72px)}to{transform:translateX(72px)}}
+@keyframes swing{from{transform:rotate(13deg)}to{transform:rotate(-13deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (max-width:420px){.scene{height:272px}.walker{width:80px;margin-left:-40px}.sign{right:2%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar">সর্বশেষ বাংলা সংবাদ</div>
+<div class="brand"><a href="/limonhub/">Limon<span>hub</span></a></div>
+<main>
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="numbers"><b>4</b><b>0</b><b>4</b></div>
+    <div class="path"></div>
+    <div class="hills">
+      <svg viewBox="0 0 600 120" preserveAspectRatio="none">
+        <path d="M0 78 Q120 28 260 66 T600 58 V120 H0 Z" fill="#dcfce7"/>
+        <path d="M0 96 Q160 58 330 88 T600 84 V120 H0 Z" fill="#bbf7d0"/>
+        <circle cx="86" cy="78" r="5" fill="#16a34a"/><circle cx="500" cy="72" r="6" fill="#16a34a"/>
+        <circle cx="150" cy="92" r="4" fill="#15803d"/><circle cx="440" cy="94" r="4" fill="#15803d"/>
+      </svg>
+    </div>
+    <svg class="sign" viewBox="0 0 64 84">
+      <rect x="29" y="26" width="6" height="56" rx="3" fill="#92400e"/>
+      <path d="M8 8h38l10 9-10 9H8z" fill="#b91c1c"/>
+      <text x="27" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">?</text>
+    </svg>
+    <div class="walker">
+      <svg viewBox="0 0 100 112">
+        <g class="bob">
+          <circle cx="50" cy="24" r="15" fill="#f2c49b"/>
+          <path d="M35 22c1-13 9-19 16-19 9 0 15 7 15 17-6-6-12-8-18-7-5 1-9 4-13 9z" fill="#1f2937"/>
+          <circle cx="45" cy="25" r="2" fill="#14161a"/><circle cx="56" cy="25" r="2" fill="#14161a"/>
+          <path d="M45 33q5 4 11 0" stroke="#14161a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M36 46q14-8 28 0l5 34H31z" fill="#b91c1c"/>
+          <rect x="31" y="72" width="38" height="8" rx="4" fill="#7f1d1d"/>
+          <g class="arm">
+            <path d="M63 50q16 4 18 18" stroke="#f2c49b" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <rect x="72" y="58" width="22" height="16" rx="2" transform="rotate(12 83 66)" fill="#fff" stroke="#cbd5e1"/>
+            <path d="M76 63h14M76 68h10" stroke="#94a3b8" stroke-width="2" transform="rotate(12 83 66)"/>
+          </g>
+          <path d="M37 50q-13 8-12 20" stroke="#f2c49b" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="leg-l"><path d="M45 79v24" stroke="#334155" stroke-width="9" stroke-linecap="round"/><path d="M45 104h12" stroke="#14161a" stroke-width="6" stroke-linecap="round"/></g>
+        <g class="leg-r"><path d="M56 79v24" stroke="#475569" stroke-width="9" stroke-linecap="round"/><path d="M56 104h12" stroke="#14161a" stroke-width="6" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+  </div>
+  <h1>মনে হচ্ছে আপনি হারিয়ে গেছেন</h1>
+  <p class="lead">আপনি যে পেজটি খুঁজছেন, সেটি এখানে নেই। হয়তো ঠিকানাটা বদলে গেছে, নয়তো খবরটা সরিয়ে ফেলা হয়েছে।</p>
+  <a class="btn" href="/limonhub/">হোমে ফিরে যান</a>
+  <div class="links">
+    <a href="/limonhub/">সর্বশেষ খবর</a>·<a href="/limonhub/#জাতীয়">জাতীয়</a>·<a href="/limonhub/#খেলা">খেলা</a>
+  </div>
+</main>
+<footer>সম্পাদক ও প্রকাশক: Md Mamun Hossen Limon<br>© 2026 Limonhub</footer>
+</body>
+</html>
