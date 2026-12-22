@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limonhub — লিমনহাব | সর্বশেষ বাংলা সংবাদ</title>
+<meta name="description" content="Limonhub — জাতীয়, রাজনীতি, অর্থনীতি, খেলা, বিনোদন, প্রযুক্তি, আন্তর্জাতিক ও শিক্ষার বাংলা সংবাদ। সম্পাদক ও প্রকাশক: Md Mamun Hossen Limon।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#b91c1c;--ink:#14161a;--mut:#5b6470;--line:#e5e7eb;--soft:#f7f7f5;--pink:#fdf1f1}
+body{font-family:"Hind Siliguri",system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.topbar{background:#101216;color:#e8eaee;font-size:13px;padding:7px 0}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.mast{padding:12px 0 8px}.logo{font-family:"Noto Serif Bengali",serif;font-size:40px;font-weight:900;line-height:1;text-decoration:none}
+.logo span{color:var(--red)}.tag{font-size:13px;color:var(--mut);margin-top:3px}
+nav{border-top:1px solid var(--line)}.navrow{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.navrow::-webkit-scrollbar{display:none}
+.navrow button{font:inherit;font-weight:600;white-space:nowrap;background:none;border:0;cursor:pointer;font-size:16px;color:var(--ink)}
+.navrow button.on,.navrow button:hover{color:var(--red)}
+.breaking{background:var(--pink);border-bottom:1px solid #f3d5d5;padding:10px 0}
+.badge{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:5px;margin-right:8px}
+main{padding:20px 0 30px}.kicker{color:var(--red);font-weight:700;font-size:13px}
+h1,h2,h3{font-family:"Noto Serif Bengali",serif;line-height:1.25}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:20px}
+.hero h1{font-size:32px;font-weight:900;margin:8px 0}
+.lead{color:#333a44;font-size:17px;line-height:1.65}.meta{color:var(--mut);font-size:13.5px;margin-top:8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin:30px 0 6px}
+.sec-head h2{font-size:25px;font-weight:900}.sec-head:before{content:"";width:5px;height:27px;background:var(--red);border-radius:3px}
+.sec-head:after{content:"";height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:1fr;gap:0}
+.card{padding:16px 0;border-bottom:1px solid var(--line)}
+.card h3{font-size:20px;font-weight:800;margin:4px 0 6px}
+.card p{color:#3a424d;line-height:1.6;font-size:15.5px}
+.src{font-size:13.5px;color:var(--mut);margin-top:7px}.src a{color:var(--red);font-weight:600}
+.empty{padding:24px 0;color:var(--mut)}
+footer{background:#0b0d10;color:#c9ced8;padding:30px 0 24px;margin-top:20px}
+footer .logo{color:#fff;font-size:32px}
+.copy{border-top:1px solid #262b33;margin-top:20px;padding-top:14px;font-size:14px;line-height:1.7}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;gap:0 34px}.hero h1{font-size:44px}.logo{font-size:48px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span id="today"></span> · ঢাকা</div></div>
+<header><div class="wrap">
+<div class="mast"><a class="logo" href="./">Limon<span>hub</span></a><div class="tag">সত্যের পথে, সবার আগে — লিমনহাব</div></div>
+<nav><div class="navrow" id="nav"></div></nav>
+</div></header>
+<div class="breaking"><div class="wrap"><span class="badge">সর্বশেষ</span><span id="ticker"></span></div></div>
+<main class="wrap">
+<section class="hero" id="hero"></section>
+<div class="sec-head"><h2 id="secTitle">সব খবর</h2></div>
+<section class="grid" id="grid"></section>
+<p class="empty" id="empty" hidden>এই বিভাগে এখনো খবর নেই।</p>
+</main>
+<footer><div class="wrap">
+<div class="logo">Limon<span style="color:var(--red)">hub</span></div>
+<p style="margin-top:10px;line-height:1.65">বাংলা ভাষার অনলাইন সংবাদমাধ্যম। প্রতিটি খবর নিজের ভাষায়, সূত্রের নামসহ প্রকাশিত হয়।</p>
+<div class="copy">© ২০২৬ Limonhub · সর্বস্বত্ব সংরক্ষিত<br>সম্পাদক ও প্রকাশক: Md Mamun Hossen Limon</div>
+</div></footer>
+<script>
+const POSTS=[
+{cat:"অর্থনীতি",date:"২২ ডিসেম্বর ২০২৬",title:"যাচাইহীন ব্যাংক হিসাবের লেনদেন স্থগিতের নির্দেশ বাংলাদেশ ব্যাংকের",src:"Prothom Alo"},
+{cat:"জাতীয়",date:"২২ ডিসেম্বর ২০২৬",title:"জাতীয় যুবনীতি ২০২৬-এর খসড়া অনুমোদন মন্ত্রিসভায়",src:"The Business Standard"},
+{cat:"খেলা",date:"২২ ডিসেম্বর ২০২৬",title:"নিউজিল্যান্ডের কাছে হেরে ওয়ানডে সিরিজ হারল বাংলাদেশের মেয়েরা",src:"ESPNcricinfo"},
+{cat:"রাজনীতি",date:"২১ ডিসেম্বর ২০২৬",title:"বাংলাদেশ-ভারত সম্পর্ক আসামিদের ইস্যুর চেয়ে বড়: শামা ওবায়েদ",src:"Prothom Alo",url:"https://www.prothomalo.com/bangladesh/sq0n6xhi31"},
+{cat:"বিনোদন",date:"২১ ডিসেম্বর ২০২৬",title:"পাঁচ দিনের রিমান্ডে অভিনেত্রী মাহিয়া মাহি",src:"সংবাদ সূত্র"},
+{cat:"খেলা",date:"২১ ডিসেম্বর ২০২৬",title:"নিউজিল্যান্ডের কাছে হেরে সিরিজ খোয়াল বাংলাদেশের মেয়েরা",src:"সংবাদ সূত্র"},
+{cat:"অর্থনীতি",date:"২১ ডিসেম্বর ২০২৬",title:"পুলিশ ক্লিয়ারেন্স সার্টিফিকেটের ফি বেড়ে ১,৭২৫ টাকা",src:"সংবাদ সূত্র"},
+{cat:"জাতীয়",date:"২১ ডিসেম্বর ২০২৬",title:"বিজিবিতে কর্মরত সেনা কর্মকর্তাদের বিশেষ নির্বাহী ম্যাজিস্ট্রেটের ক্ষমতা",src:"The Business Standard"},
+{cat:"প্রযুক্তি",date:"২১ ডিসেম্বর ২০২৬",title:"সাইবার হামলার আশঙ্কায় অন্তত ১৭ ব্যাংকের ডিজিটাল সেবা বন্ধ বা সীমিত",src:"The Daily Star"},
+{cat:"শিক্ষা",date:"২১ ডিসেম্বর ২০২৬",title:"মেডিকেল ভর্তিতে ৯৪.৫০ পেয়ে দেশসেরা ঝিনাইদহের তাসকিয়া নুসরাত ইসরা",src:"Daily Star Bangla"},
+{cat:"রাজনীতি",date:"২০ ডিসেম্বর ২০২৬",title:"নির্ধারিত সময়েই প্রথম ধাপের ইউপি ভোট, জানালেন সিইসি",src:"The Business Standard"},
+{cat:"অর্থনীতি",date:"২০ ডিসেম্বর ২০২৬",title:"বন্ধ হচ্ছে পদ্মা ব্যাংক, অবসায়নে লাগতে পারে অন্তত এক বছর",src:"The Business Standard"},
+{cat:"আন্তর্জাতিক",date:"২০ ডিসেম্বর ২০২৬",title:"তেল আবিবে নতুন সরকারবিরোধী বিক্ষোভে আহত বহু, গ্রেপ্তার ৪৫",src:"Al Jazeera"},
+{cat:"জাতীয়",date:"২০ ডিসেম্বর ২০২৬",title:"গোপালগঞ্জ ও মাদারীপুরে সংঘর্ষে নিহত ৭, আহত বহু",src:"সংবাদ সূত্র"},
+{cat:"খেলা",date:"২০ ডিসেম্বর ২০২৬",title:"বরিশালে নয়, ডি থ্রি টি-টোয়েন্টির উদ্বোধন ঢাকায় ২৩ ডিসেম্বর",src:"সংবাদ সূত্র"},
+{cat:"প্রযুক্তি",date:"২০ ডিসেম্বর ২০২৬",title:"ঢাকায় আইসিপিসি এশিয়া আঞ্চলিক প্রোগ্রামিং প্রতিযোগিতা",src:"সংবাদ সূত্র"}
+];
+const CATS=["প্রচ্ছদ","জাতীয়","রাজনীতি","অর্থনীতি","খেলা","বিনোদন","প্রযুক্তি","আন্তর্জাতিক","শিক্ষা","মতামত","ভিডিও"];
+const nav=document.getElementById('nav'),grid=document.getElementById('grid'),hero=document.getElementById('hero');
+document.getElementById('today').textContent=new Intl.DateTimeFormat('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+document.getElementById('ticker').textContent=POSTS[0].title;
+function srcLine(p){return p.url?`সূত্র: <a href="${p.url}" rel="noopener">${p.src}</a>`:`সূত্র: ${p.src}`}
+function render(cat){
+  [...nav.children].forEach(b=>b.classList.toggle('on',b.textContent===cat));
+  const list=cat==="প্রচ্ছদ"?POSTS:POSTS.filter(p=>p.cat===cat);
+  document.getElementById('secTitle').textContent=cat==="প্রচ্ছদ"?"সব খবর":cat;
+  const h=list[0];
+  hero.innerHTML=h?`<div class="kicker">${h.cat}</div><h1>${h.title}</h1><p class="lead">বিস্তারিত খবরটি সূত্রে প্রকাশিত হয়েছে। Limonhub প্রতিটি খবর যাচাই করে নিজের ভাষায়, সূত্রের নামসহ প্রকাশ করে।</p><div class="meta">${h.date}</div><div class="src">${srcLine(h)}</div>`:"";
+  grid.innerHTML=list.slice(1).map(p=>`<article class="card"><div class="kicker">${p.cat}</div><h3>${p.title}</h3><div class="meta">${p.date}</div><div class="src">${srcLine(p)}</div></article>`).join("");
+  document.getElementById('empty').hidden=list.length>0;
+}
+CATS.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>render(c);nav.appendChild(b)});
+render("প্রচ্ছদ");
+</script>
+</body>
+</html>
